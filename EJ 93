@@ -1,0 +1,189 @@
+import java.util.Scanner;
+
+public class EJ_93 {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        String repetir = "";
+        String claFi = "";
+        String etiCat = "";
+        int numProd = 0;
+        int p = 0;
+        int r = 0;
+        int ni = 0;
+        int vaGe = 0;
+        int rechaGen = 0;
+        int catAgo = 0;
+        int catBaj = 0;
+        int catNor = 0;
+        int catAlt = 0;
+        int valiPar = 0;
+        int rechaPar = 0;
+        int stock = 0;
+        int totaPar = 0;
+        int totaGene = 0;
+        int maPar = 0;
+        int mePar = 0;
+        int maGene = 0;
+        int meGene = 0;
+        double promPar = 0.0;
+        double promGene = 0.0;
+
+        do {
+            System.out.print("Cantidad de productos a procesar: ");
+            numProd = scanner.nextInt();
+            while (numProd <= 0) {
+                System.out.print("Ingrese un numero mayor a 0: ");
+                numProd = scanner.nextInt();
+            }
+
+            totaGene = 0;
+            vaGe = 0;
+            rechaGen = 0;
+            maGene = 0;
+            meGene = 0;
+            promGene = 0.0;
+            catAgo = 0;
+            catBaj = 0;
+            catNor = 0;
+            catAlt = 0;
+            claFi = "";
+
+            for (p = 1; p <= numProd; p++) {
+                System.out.println("\n--- Producto #" + p + " ---");
+                totaPar = 0;
+                valiPar = 0;
+                rechaPar = 0;
+                maPar = 0;
+                mePar = 0;
+                promPar = 0.0;
+
+                for (r = 1; r <= 12; r++) {
+                    System.out.print("  Registro " + r + " (unidades): ");
+                    stock = scanner.nextInt();
+
+                    while (stock < 0 || stock > 1000) {
+                        rechaPar++;
+                        rechaGen++;
+                        System.out.print("  Invalido [0-1000]. Reingrese: ");
+                        stock = scanner.nextInt();
+                    }
+
+                    valiPar++;
+                    vaGe++;
+                    totaPar += stock;
+                    totaGene += stock;
+
+                    if (stock == 0) {
+                        System.out.println("    -> Alerta: Sin existencias.");
+                    }
+
+                    if (valiPar == 1) {
+                        maPar = stock;
+                        mePar = stock;
+                    } else {
+                        if (stock > maPar) {
+                            maPar = stock;
+                        }
+                        if (stock < mePar) {
+                            mePar = stock;
+                        }
+                    }
+
+                    if (vaGe == 1) {
+                        maGene = stock;
+                        meGene = stock;
+                    } else {
+                        if (stock > maGene) {
+                            maGene = stock;
+                        }
+                        if (stock < meGene) {
+                            meGene = stock;
+                        }
+                    }
+
+                    if (stock <= 50) {
+                        ni = 1;
+                    } else if (stock <= 300) {
+                        ni = 2;
+                    } else if (stock <= 750) {
+                        ni = 3;
+                    } else {
+                        ni = 4;
+                    }
+
+                    etiCat = "";
+                    switch (ni) {
+                        case 1:
+                            catAgo++;
+                            if (stock == 0) {
+                                etiCat = "Critico / Agotado";
+                            } else {
+                                etiCat = "Critico / Bajo minimo";
+                            }
+                            break;
+                        case 2:
+                            catBaj++;
+                            etiCat = "Stock bajo";
+                            break;
+                        case 3:
+                            catNor++;
+                            etiCat = "Stock normal";
+                            break;
+                        case 4:
+                            catAlt++;
+                            if (stock >= 900) {
+                                etiCat = "Sobrestock severo";
+                            } else {
+                                etiCat = "Stock alto";
+                            }
+                            break;
+                        default:
+                            etiCat = "Sin definir";
+                            break;
+                    }
+                    System.out.println("    Clasificacion: " + etiCat);
+                }
+
+                if (valiPar > 0) {
+                    promPar = (double) totaPar / valiPar;
+                }
+                System.out.printf("Parcial P#%d -> Total: %d u | Validos: %d | Rechazados: %d | Prom: %.2f | May: %d | Men: %d%n",
+                        p, totaPar, valiPar, rechaPar, promPar, maPar, mePar);
+            }
+
+            if (vaGe > 0) {
+                promGene = (double) totaGene / vaGe;
+            }
+
+            if (promGene >= 600.0) {
+                if (rechaGen == 0) {
+                    claFi = "Inventario alto y controlado (Sin rechazos)";
+                } else {
+                    claFi = "Inventario alto (Con rechazos)";
+                }
+            } else if (promGene >= 200.0) {
+                claFi = "Inventario equilibrado";
+            } else {
+                claFi = "Inventario ajustado / Riesgo de desabasto";
+            }
+
+            System.out.println("\n=== INFORME GENERAL DE INVENTARIO ===");
+            System.out.println("Total procesado: " + totaGene + " unidades");
+            System.out.println("Validos: " + vaGe + " | Rechazados: " + rechaGen);
+            System.out.printf("Promedio: %.2f | Mayor: %d | Menor: %d%n", promGene, maGene, meGene);
+            System.out.println("Categorias -> Critico: " + catAgo + ", Bajo: " + catBaj + ", Normal: " + catNor + ", Alto: " + catAlt);
+            System.out.println("Clasificacion final: " + claFi);
+
+            System.out.print("\n¿Repetir operacion? (s/n): ");
+            repetir = scanner.next();
+        } while (repetir.equalsIgnoreCase("s"));
+
+        scanner.close();
+    }
+}
+
+
+
