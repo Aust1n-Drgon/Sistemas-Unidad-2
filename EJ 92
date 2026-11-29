@@ -1,0 +1,185 @@
+import java.util.Scanner;
+
+public class EJ92 {
+    
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        String repetir = "";
+        String claFi = "";
+        String etiCat = "";
+        int numven = 0;
+        int v = 0;
+        int r = 0;
+        int ni = 0;
+        int vaGe = 0;
+        int rechaGen = 0;
+        int catBaj = 0;
+        int catMed = 0;
+        int catAlt = 0;
+        int catEli = 0;
+        int valiPar = 0;
+        int rechaPar = 0;
+        boolean priReg = false;
+        double venta = 0.0;
+        double totaGene = 0.0;
+        double maGene = 0.0;
+        double meGene = 0.0;
+        double promGene = 0.0;
+        double totaPar = 0.0;
+        double maPar = 0.0;
+        double mePar = 0.0;
+        double promPar = 0.0;
+
+        do {
+            System.out.print("Cantidad de vendedores: ");
+            numven = scanner.nextInt();
+            while (numven <= 0) {
+                System.out.print("Ingrese un numero mayor a 0: ");
+                numven = scanner.nextInt();
+            }
+
+            totaGene = 0.0;
+            vaGe = 0;
+            rechaGen = 0;
+            maGene = 0.0;
+            meGene = 0.0;
+            promGene = 0.0;
+            catBaj = 0;
+            catMed = 0;
+            catAlt = 0;
+            catEli = 0;
+            claFi = "";
+
+            for (v = 1; v <= numven; v++) {
+                System.out.println("\n--- Vendedor #" + v + " ---");
+                totaPar = 0.0;
+                valiPar = 0;
+                rechaPar = 0;
+                maPar = 0.0;
+                mePar = 0.0;
+                promPar = 0.0;
+                priReg = true;
+
+                for (r = 1; r <= 12; r++) {
+                    System.out.print("  Registro " + r + " ($): ");
+                    venta = scanner.nextDouble();
+
+                    while (venta < 100.0 || venta > 5000.0) {
+                        rechaPar++;
+                        rechaGen++;
+                        System.out.print("  Invalido [100-5000]. Reingrese: ");
+                        venta = scanner.nextDouble();
+                    }
+
+                    valiPar++;
+                    vaGe++;
+                    totaPar += venta;
+                    totaGene += venta;
+
+                    if (venta >= 4000.0) {
+                        System.out.println("    -> Venta destacada.");
+                    }
+
+                    if (priReg) {
+                        maPar = venta;
+                        mePar = venta;
+                        priReg = false;
+                    } else {
+                        if (venta > maPar) {
+                            maPar = venta;
+                        }
+                        if (venta < mePar) {
+                            mePar = venta;
+                        }
+                    }
+
+                    if (vaGe == 1) {
+                        maGene = venta;
+                        meGene = venta;
+                    } else {
+                        if (venta > maGene) {
+                            maGene = venta;
+                        }
+                        if (venta < meGene) {
+                            meGene = venta;
+                        }
+                    }
+
+                    if (venta < 1000.0) {
+                        ni = 1;
+                    } else if (venta < 2500.0) {
+                        ni = 2;
+                    } else if (venta < 4000.0) {
+                        ni = 3;
+                    } else {
+                        ni = 4;
+                    }
+
+                    etiCat = "";
+                    switch (ni) {
+                        case 1:
+                            catBaj++;
+                            etiCat = "Baja";
+                            break;
+                        case 2:
+                            catMed++;
+                            etiCat = "Media";
+                            break;
+                        case 3:
+                            catAlt++;
+                            etiCat = "Alta";
+                            break;
+                        case 4:
+                            catEli++;
+                            if (venta >= 4800.0) {
+                                etiCat = "Elite (Meta maxima superada)";
+                            } else {
+                                etiCat = "Elite";
+                            }
+                            break;
+                        default:
+                            etiCat = "Sin definir";
+                            break;
+                    }
+                    System.out.println("    Clasificacion: " + etiCat);
+                }
+
+                if (valiPar > 0) {
+                    promPar = totaPar / valiPar;
+                }
+                System.out.printf("Parcial V#%d -> Total: $%.2f | Validos: %d | Rechazados: %d | Prom: $%.2f | May: $%.2f | Men: $%.2f%n",
+                        v, totaPar, valiPar, rechaPar, promPar, maPar, mePar);
+            }
+
+            if (vaGe > 0) {
+                promGene = totaGene / vaGe;
+            }
+
+            if (promGene >= 3500.0) {
+                if (rechaGen == 0) {
+                    claFi = "Excelente (Sin rechazos)";
+                } else {
+                    claFi = "Excelente (Con rechazos)";
+                }
+            } else if (promGene >= 2000.0) {
+                claFi = "Bueno";
+            } else {
+                claFi = "Bajo";
+            }
+
+            System.out.println("\n=== INFORME GENERAL ===");
+            System.out.printf("Total procesado: $%.2f%n", totaGene);
+            System.out.println("Validos: " + vaGe + " | Rechazados: " + rechaGen);
+            System.out.printf("Promedio: $%.2f | Mayor: $%.2f | Menor: $%.2f%n", promGene, maGene, meGene);
+            System.out.println("Categorias -> Baja: " + catBaj + ", Media: " + catMed + ", Alta: " + catAlt + ", Elite: " + catEli);
+            System.out.println("Clasificacion final: " + claFi);
+
+            System.out.print("\n¿Repetir operacion? (s/n): ");
+            repetir = scanner.next();
+        } while (repetir.equalsIgnoreCase("s"));
+
+        scanner.close();
+    }
+}
