@@ -1,0 +1,186 @@
+import java.util.Scanner;
+
+public class EJ95 {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        String repetir = "";
+        String claFi = "";
+        String etiCat = "";
+        int numOpe = 0;
+        int o = 0;
+        int r = 0;
+        int ni = 0;
+        int vaGe = 0;
+        int rechaGen = 0;
+        int catBaj = 0;
+        int catEst = 0;
+        int catAlt = 0;
+        int catExc = 0;
+        int valiPar = 0;
+        int rechaPar = 0;
+        int prod = 0;
+        int totaPar = 0;
+        int totaGene = 0;
+        int maPar = 0;
+        int mePar = 0;
+        int maGene = 0;
+        int meGene = 0;
+        double promPar = 0.0;
+        double promGene = 0.0;
+
+        do {
+            System.out.print("Cantidad de operarios a procesar: ");
+            numOpe = scanner.nextInt();
+            while (numOpe <= 0) {
+                System.out.print("Ingrese un numero mayor a 0: ");
+                numOpe = scanner.nextInt();
+            }
+
+            totaGene = 0;
+            vaGe = 0;
+            rechaGen = 0;
+            maGene = 0;
+            meGene = 0;
+            promGene = 0.0;
+            catBaj = 0;
+            catEst = 0;
+            catAlt = 0;
+            catExc = 0;
+            claFi = "";
+
+            for (o = 1; o <= numOpe; o++) {
+                System.out.println("\n--- Operario #" + o + " ---");
+                totaPar = 0;
+                valiPar = 0;
+                rechaPar = 0;
+                maPar = 0;
+                mePar = 0;
+                promPar = 0.0;
+
+                for (r = 1; r <= 12; r++) {
+                    System.out.print("  Registro " + r + " (unidades): ");
+                    prod = scanner.nextInt();
+
+                    while (prod < 10 || prod > 2000) {
+                        rechaPar++;
+                        rechaGen++;
+                        System.out.print("  Invalido [10-2000]. Reingrese: ");
+                        prod = scanner.nextInt();
+                    }
+
+                    valiPar++;
+                    vaGe++;
+                    totaPar += prod;
+                    totaGene += prod;
+
+                    if (prod >= 1500) {
+                        System.out.println("    -> Meta de turno superada.");
+                    }
+
+                    if (valiPar == 1) {
+                        maPar = prod;
+                        mePar = prod;
+                    } else {
+                        if (prod > maPar) {
+                            maPar = prod;
+                        }
+                        if (prod < mePar) {
+                            mePar = prod;
+                        }
+                    }
+
+                    if (vaGe == 1) {
+                        maGene = prod;
+                        meGene = prod;
+                    } else {
+                        if (prod > maGene) {
+                            maGene = prod;
+                        }
+                        if (prod < meGene) {
+                            meGene = prod;
+                        }
+                    }
+
+                    if (prod < 400) {
+                        ni = 1;
+                    } else if (prod < 1000) {
+                        ni = 2;
+                    } else if (prod < 1600) {
+                        ni = 3;
+                    } else {
+                        ni = 4;
+                    }
+
+                    etiCat = "";
+                    switch (ni) {
+                        case 1:
+                            catBaj++;
+                            if (prod <= 100) {
+                                etiCat = "Produccion critica (Muy baja)";
+                            } else {
+                                etiCat = "Produccion baja";
+                            }
+                            break;
+                        case 2:
+                            catEst++;
+                            etiCat = "Produccion estandar";
+                            break;
+                        case 3:
+                            catAlt++;
+                            etiCat = "Produccion alta";
+                            break;
+                        case 4:
+                            catExc++;
+                            if (prod >= 1900) {
+                                etiCat = "Produccion optima (Record de linea)";
+                            } else {
+                                etiCat = "Produccion optima";
+                            }
+                            break;
+                        default:
+                            etiCat = "Sin definir";
+                            break;
+                    }
+                    System.out.println("    Clasificacion: " + etiCat);
+                }
+
+                if (valiPar > 0) {
+                    promPar = (double) totaPar / valiPar;
+                }
+                System.out.printf("Parcial O#%d -> Total: %d u | Validos: %d | Rechazados: %d | Prom: %.2f | May: %d | Men: %d%n",
+                        o, totaPar, valiPar, rechaPar, promPar, maPar, mePar);
+            }
+
+            if (vaGe > 0) {
+                promGene = (double) totaGene / vaGe;
+            }
+
+            if (promGene >= 1300.0) {
+                if (rechaGen == 0) {
+                    claFi = "Rendimiento industrial sobresaliente (Sin rechazos)";
+                } else {
+                    claFi = "Rendimiento industrial sobresaliente (Con rechazos)";
+                }
+            } else if (promGene >= 700.0) {
+                claFi = "Rendimiento industrial estable";
+            } else {
+                claFi = "Rendimiento industrial deficiente";
+            }
+
+            System.out.println("\n=== INFORME GENERAL DE PRODUCCION ===");
+            System.out.println("Total procesado: " + totaGene + " unidades");
+            System.out.println("Validos: " + vaGe + " | Rechazados: " + rechaGen);
+            System.out.printf("Promedio: %.2f | Mayor: %d | Menor: %d%n", promGene, maGene, meGene);
+            System.out.println("Categorias -> Baja: " + catBaj + ", Estandar: " + catEst + ", Alta: " + catAlt + ", Optima: " + catExc);
+            System.out.println("Clasificacion final: " + claFi);
+
+            System.out.print("\n¿Repetir operacion? (s/n): ");
+            repetir = scanner.next();
+        } while (repetir.equalsIgnoreCase("s"));
+
+        scanner.close();
+    }
+}
