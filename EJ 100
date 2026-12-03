@@ -1,0 +1,118 @@
+import java.util.Scanner;
+
+public class EJ100 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "";
+        int numPar = 0, p = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cNov = 0, cReg = 0, cAva = 0, cEli = 0;
+        float punt = 0f, totPar = 0f, totGe = 0f, maPar = 0f, mePar = 0f, maGe = 0f, meGe = 0f, prPar = 0f, prGe = 0f;
+
+        do {
+            System.out.print("Cantidad de participantes: ");
+            numPar = sc.nextInt();
+            while (numPar <= 0) {
+                System.out.print("Mayor a 0: ");
+                numPar = sc.nextInt();
+            }
+
+            totGe = 0f; vaGe = 0; reGe = 0; maGe = 0f; meGe = 0f; prGe = 0f;
+            cNov = 0; cReg = 0; cAva = 0; cEli = 0;
+
+            for (p = 1; p <= numPar; p++) {
+                System.out.println("\n--- Participante #" + p + " ---");
+                totPar = 0f; valiPar = 0; rePar = 0; maPar = 0f; mePar = 0f; prPar = 0f;
+
+                for (r = 1; r <= 12; r++) {
+                    System.out.print("  Registro " + r + " (puntuacion 0-500): ");
+                    punt = sc.nextFloat();
+
+                    while (punt < 0f || punt > 500f) {
+                        rePar++; reGe++;
+                        System.out.print("  Invalido [0-500]. Reingrese: ");
+                        punt = sc.nextFloat();
+                    }
+
+                    valiPar++; vaGe++;
+                    totPar += punt; totGe += punt;
+
+                    if (punt >= 420f) {
+                        System.out.println("    -> Marca de alto rendimiento deportivo.");
+                    }
+
+                    if (valiPar == 1) {
+                        maPar = punt; mePar = punt;
+                    } else {
+                        if (punt > maPar) { maPar = punt; }
+                        if (punt < mePar) { mePar = punt; }
+                    }
+
+                    if (vaGe == 1) {
+                        maGe = punt; meGe = punt;
+                    } else {
+                        if (punt > maGe) { maGe = punt; }
+                        if (punt < meGe) { meGe = punt; }
+                    }
+
+                    if (punt < 125f) { ni = 1; }
+                    else if (punt < 250f) { ni = 2; }
+                    else if (punt < 375f) { ni = 3; }
+                    else { ni = 4; }
+
+                    switch (ni) {
+                        case 1:
+                            cNov++;
+                            if (punt == 0f) { cat = "Desempeno nulo (Sin puntos)"; }
+                            else { cat = "Desempeno inicial"; }
+                            break;
+                        case 2:
+                            cReg++;
+                            cat = "Desempeno regular";
+                            break;
+                        case 3:
+                            cAva++;
+                            cat = "Desempeno avanzado";
+                            break;
+                        case 4:
+                            cEli++;
+                            if (punt >= 475f) { cat = "Desempeno de elite (Record)"; }
+                            else { cat = "Desempeno superior"; }
+                            break;
+                        default:
+                            cat = "Sin definir";
+                            break;
+                    }
+                    System.out.println("    Clasificacion: " + cat);
+                }
+
+                prPar = totPar / valiPar;
+                System.out.printf("Parcial P#%d -> Total: %.2f pts | Val: %d | Rech: %d | Prom: %.2f | May: %.2f | Men: %.2f%n",
+                        p, totPar, valiPar, rePar, prPar, maPar, mePar);
+            }
+
+            prGe = totGe / vaGe;
+            if (prGe >= 350f) {
+                if (reGe == 0) { claFi = "Nivel de torneo sobresaliente (Sin rechazos)"; }
+                else { claFi = "Nivel de torneo sobresaliente (Con rechazos)"; }
+            } else if (prGe >= 180f) {
+                claFi = "Nivel de torneo competitivo";
+            } else {
+                claFi = "Nivel de torneo formativo";
+            }
+
+            System.out.println("\n=== INFORME GENERAL DEL TORNEO DEPORTIVO ===");
+            System.out.printf("Total procesado: %.2f pts%n", totGe);
+            System.out.println("Validos: " + vaGe + " | Rechazados: " + reGe);
+            System.out.printf("Promedio: %.2f | Mayor: %.2f | Menor: %.2f%n", prGe, maGe, meGe);
+            System.out.println("Categorias -> Inicial: " + cNov + ", Regular: " + cReg + ", Avanzado: " + cAva + ", Superior/Elite: " + cEli);
+            System.out.println("Clasificacion final: " + claFi);
+
+            System.out.print("\n¿Repetir? (s/n): ");
+            rep = sc.next();
+        } while (rep.equalsIgnoreCase("s"));
+
+        sc.close();
+    }
+}
