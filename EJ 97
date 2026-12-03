@@ -1,0 +1,119 @@
+import java.util.Scanner;
+
+public class Ej97 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "";
+        int numLec = 0, l = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cSin = 0, cBaj = 0, cMod = 0, cAlt = 0;
+        int lib = 0, totPar = 0, totGe = 0, maPar = 0, mePar = 0, maGe = 0, meGe = 0;
+        float prPar = 0f, prGe = 0f;
+
+        do {
+            System.out.print("Cantidad de lectores: ");
+            numLec = sc.nextInt();
+            while (numLec <= 0) {
+                System.out.print("Mayor a 0: ");
+                numLec = sc.nextInt();
+            }
+
+            totGe = 0; vaGe = 0; reGe = 0; maGe = 0; meGe = 0; prGe = 0f;
+            cSin = 0; cBaj = 0; cMod = 0; cAlt = 0;
+
+            for (l = 1; l <= numLec; l++) {
+                System.out.println("\n--- Lector #" + l + " ---");
+                totPar = 0; valiPar = 0; rePar = 0; maPar = 0; mePar = 0; prPar = 0f;
+
+                for (r = 1; r <= 12; r++) {
+                    System.out.print("  Registro " + r + " (libros): ");
+                    lib = sc.nextInt();
+
+                    while (lib < 0 || lib > 30) {
+                        rePar++; reGe++;
+                        System.out.print("  Invalido [0-30]. Reingrese: ");
+                        lib = sc.nextInt();
+                    }
+
+                    valiPar++; vaGe++;
+                    totPar += lib; totGe += lib;
+
+                    if (lib == 0) {
+                        System.out.println("    -> Sin prestamos registrados.");
+                    }
+
+                    if (valiPar == 1) {
+                        maPar = lib; mePar = lib;
+                    } else {
+                        if (lib > maPar) { maPar = lib; }
+                        if (lib < mePar) { mePar = lib; }
+                    }
+
+                    if (vaGe == 1) {
+                        maGe = lib; meGe = lib;
+                    } else {
+                        if (lib > maGe) { maGe = lib; }
+                        if (lib < meGe) { meGe = lib; }
+                    }
+
+                    if (lib <= 3) { ni = 1; }
+                    else if (lib <= 10) { ni = 2; }
+                    else if (lib <= 20) { ni = 3; }
+                    else { ni = 4; }
+
+                    switch (ni) {
+                        case 1:
+                            cSin++;
+                            if (lib == 0) { cat = "Inactivo (0 libros)"; }
+                            else { cat = "Lectura minima"; }
+                            break;
+                        case 2:
+                            cBaj++;
+                            cat = "Lectura baja";
+                            break;
+                        case 3:
+                            cMod++;
+                            cat = "Lectura moderada";
+                            break;
+                        case 4:
+                            cAlt++;
+                            if (lib >= 28) { cat = "Lector intensivo (Tope casi lleno)"; }
+                            else { cat = "Lectura alta"; }
+                            break;
+                        default:
+                            cat = "Sin definir";
+                            break;
+                    }
+                    System.out.println("    Clasificacion: " + cat);
+                }
+
+                prPar = (float) totPar / valiPar;
+                System.out.printf("Parcial L#%d -> Total: %d lib | Val: %d | Rech: %d | Prom: %.2f | May: %d | Men: %d%n",
+                        l, totPar, valiPar, rePar, prPar, maPar, mePar);
+            }
+
+            prGe = (float) totGe / vaGe;
+            if (prGe >= 18f) {
+                if (reGe == 0) { claFi = "Demanda bibliografica alta (Sin rechazos)"; }
+                else { claFi = "Demanda bibliografica alta (Con rechazos)"; }
+            } else if (prGe >= 8f) {
+                claFi = "Demanda bibliografica moderada";
+            } else {
+                claFi = "Demanda bibliografica baja";
+            }
+
+            System.out.println("\n=== INFORME GENERAL DE BIBLIOTECA ===");
+            System.out.println("Total procesado: " + totGe + " libros");
+            System.out.println("Validos: " + vaGe + " | Rechazados: " + reGe);
+            System.out.printf("Promedio: %.2f | Mayor: %d | Menor: %d%n", prGe, maGe, meGe);
+            System.out.println("Categorias -> Minimo/Inactivo: " + cSin + ", Baja: " + cBaj + ", Moderada: " + cMod + ", Alta: " + cAlt);
+            System.out.println("Clasificacion final: " + claFi);
+
+            System.out.print("\n¿Repetir? (s/n): ");
+            rep = sc.next();
+        } while (rep.equalsIgnoreCase("s"));
+
+        sc.close();
+    }
+}
