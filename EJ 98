@@ -1,0 +1,118 @@
+import java.util.Scanner;
+
+public class EJ98 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "";
+        int numMed = 0, m = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cBaj = 0, cMod = 0, cAlt = 0, cExt = 0;
+        float cons = 0f, totPar = 0f, totGe = 0f, maPar = 0f, mePar = 0f, maGe = 0f, meGe = 0f, prPar = 0f, prGe = 0f;
+
+        do {
+            System.out.print("Cantidad de medidores: ");
+            numMed = sc.nextInt();
+            while (numMed <= 0) {
+                System.out.print("Mayor a 0: ");
+                numMed = sc.nextInt();
+            }
+
+            totGe = 0f; vaGe = 0; reGe = 0; maGe = 0f; meGe = 0f; prGe = 0f;
+            cBaj = 0; cMod = 0; cAlt = 0; cExt = 0;
+
+            for (m = 1; m <= numMed; m++) {
+                System.out.println("\n--- Medidor #" + m + " ---");
+                totPar = 0f; valiPar = 0; rePar = 0; maPar = 0f; mePar = 0f; prPar = 0f;
+
+                for (r = 1; r <= 12; r++) {
+                    System.out.print("  Registro " + r + " (kWh): ");
+                    cons = sc.nextFloat();
+
+                    while (cons < 1f || cons > 1000f) {
+                        rePar++; reGe++;
+                        System.out.print("  Invalido [1-1000]. Reingrese: ");
+                        cons = sc.nextFloat();
+                    }
+
+                    valiPar++; vaGe++;
+                    totPar += cons; totGe += cons;
+
+                    if (cons >= 700f) {
+                        System.out.println("    -> Pico alto de consumo electrico.");
+                    }
+
+                    if (valiPar == 1) {
+                        maPar = cons; mePar = cons;
+                    } else {
+                        if (cons > maPar) { maPar = cons; }
+                        if (cons < mePar) { mePar = cons; }
+                    }
+
+                    if (vaGe == 1) {
+                        maGe = cons; meGe = cons;
+                    } else {
+                        if (cons > maGe) { maGe = cons; }
+                        if (cons < meGe) { meGe = cons; }
+                    }
+
+                    if (cons < 150f) { ni = 1; }
+                    else if (cons < 400f) { ni = 2; }
+                    else if (cons < 750f) { ni = 3; }
+                    else { ni = 4; }
+
+                    switch (ni) {
+                        case 1:
+                            cBaj++;
+                            if (cons <= 50f) { cat = "Consumo muy bajo (Ahorro)"; }
+                            else { cat = "Consumo bajo"; }
+                            break;
+                        case 2:
+                            cMod++;
+                            cat = "Consumo moderado";
+                            break;
+                        case 3:
+                            cAlt++;
+                            cat = "Consumo alto";
+                            break;
+                        case 4:
+                            cExt++;
+                            if (cons >= 900f) { cat = "Consumo extremo (Sobrecarga)"; }
+                            else { cat = "Consumo muy alto"; }
+                            break;
+                        default:
+                            cat = "Sin definir";
+                            break;
+                    }
+                    System.out.println("    Clasificacion: " + cat);
+                }
+
+                prPar = totPar / valiPar;
+                System.out.printf("Parcial M#%d -> Total: %.2f kWh | Val: %d | Rech: %d | Prom: %.2f | May: %.2f | Men: %.2f%n",
+                        m, totPar, valiPar, rePar, prPar, maPar, mePar);
+            }
+
+            prGe = totGe / vaGe;
+            if (prGe >= 600f) {
+                if (reGe == 0) { claFi = "Carga energetica alta (Sin rechazos)"; }
+                else { claFi = "Carga energetica alta (Con rechazos)"; }
+            } else if (prGe >= 250f) {
+                claFi = "Carga energetica moderada";
+            } else {
+                claFi = "Carga energetica baja";
+            }
+
+            System.out.println("\n=== INFORME GENERAL DE CONSUMO ELECTRICO ===");
+            System.out.printf("Total procesado: %.2f kWh%n", totGe);
+            System.out.println("Validos: " + vaGe + " | Rechazados: " + reGe);
+            System.out.printf("Promedio: %.2f | Mayor: %.2f | Menor: %.2f%n", prGe, maGe, meGe);
+            System.out.println("Categorias -> Bajo: " + cBaj + ", Moderado: " + cMod + ", Alto: " + cAlt + ", Muy alto: " + cExt);
+            System.out.println("Clasificacion final: " + claFi);
+
+            System.out.print("\n¿Repetir? (s/n): ");
+            rep = sc.next();
+        } while (rep.equalsIgnoreCase("s"));
+
+        sc.close();
+    }
+}
