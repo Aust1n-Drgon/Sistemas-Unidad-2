@@ -1,0 +1,118 @@
+import java.util.Scanner;
+
+public class EJ99 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "";
+        int numPac = 0, p = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cBaj = 0, cMed = 0, cAlt = 0, cCri = 0;
+        float prio = 0f, totPar = 0f, totGe = 0f, maPar = 0f, mePar = 0f, maGe = 0f, meGe = 0f, prPar = 0f, prGe = 0f;
+
+        do {
+            System.out.print("Cantidad de pacientes: ");
+            numPac = sc.nextInt();
+            while (numPac <= 0) {
+                System.out.print("Mayor a 0: ");
+                numPac = sc.nextInt();
+            }
+
+            totGe = 0f; vaGe = 0; reGe = 0; maGe = 0f; meGe = 0f; prGe = 0f;
+            cBaj = 0; cMed = 0; cAlt = 0; cCri = 0;
+
+            for (p = 1; p <= numPac; p++) {
+                System.out.println("\n--- Paciente #" + p + " ---");
+                totPar = 0f; valiPar = 0; rePar = 0; maPar = 0f; mePar = 0f; prPar = 0f;
+
+                for (r = 1; r <= 12; r++) {
+                    System.out.print("  Registro " + r + " (prioridad 1-100): ");
+                    prio = sc.nextFloat();
+
+                    while (prio < 1f || prio > 100f) {
+                        rePar++; reGe++;
+                        System.out.print("  Invalido [1-100]. Reingrese: ");
+                        prio = sc.nextFloat();
+                    }
+
+                    valiPar++; vaGe++;
+                    totPar += prio; totGe += prio;
+
+                    if (prio >= 85f) {
+                        System.out.println("    -> Alerta de atencion critica inmediata.");
+                    }
+
+                    if (valiPar == 1) {
+                        maPar = prio; mePar = prio;
+                    } else {
+                        if (prio > maPar) { maPar = prio; }
+                        if (prio < mePar) { mePar = prio; }
+                    }
+
+                    if (vaGe == 1) {
+                        maGe = prio; meGe = prio;
+                    } else {
+                        if (prio > maGe) { maGe = prio; }
+                        if (prio < meGe) { meGe = prio; }
+                    }
+
+                    if (prio < 25f) { ni = 1; }
+                    else if (prio < 50f) { ni = 2; }
+                    else if (prio < 75f) { ni = 3; }
+                    else { ni = 4; }
+
+                    switch (ni) {
+                        case 1:
+                            cBaj++;
+                            if (prio <= 10f) { cat = "Prioridad minima (Ambulatoria leve)"; }
+                            else { cat = "Prioridad baja"; }
+                            break;
+                        case 2:
+                            cMed++;
+                            cat = "Prioridad media";
+                            break;
+                        case 3:
+                            cAlt++;
+                            cat = "Prioridad alta";
+                            break;
+                        case 4:
+                            cCri++;
+                            if (prio >= 90f) { cat = "Prioridad critica (Emergencia)"; }
+                            else { cat = "Prioridad muy alta"; }
+                            break;
+                        default:
+                            cat = "Sin definir";
+                            break;
+                    }
+                    System.out.println("    Clasificacion: " + cat);
+                }
+
+                prPar = totPar / valiPar;
+                System.out.printf("Parcial P#%d -> Total: %.2f pts | Val: %d | Rech: %d | Prom: %.2f | May: %.2f | Men: %.2f%n",
+                        p, totPar, valiPar, rePar, prPar, maPar, mePar);
+            }
+
+            prGe = totGe / vaGe;
+            if (prGe >= 70f) {
+                if (reGe == 0) { claFi = "Demanda hospitalaria critica (Sin rechazos)"; }
+                else { claFi = "Demanda hospitalaria critica (Con rechazos)"; }
+            } else if (prGe >= 40f) {
+                claFi = "Demanda hospitalaria moderada";
+            } else {
+                claFi = "Demanda hospitalaria estable";
+            }
+
+            System.out.println("\n=== INFORME GENERAL DEL SISTEMA HOSPITALARIO ===");
+            System.out.printf("Total procesado: %.2f pts%n", totGe);
+            System.out.println("Validos: " + vaGe + " | Rechazados: " + reGe);
+            System.out.printf("Promedio: %.2f | Mayor: %.2f | Menor: %.2f%n", prGe, maGe, meGe);
+            System.out.println("Categorias -> Baja: " + cBaj + ", Media: " + cMed + ", Alta: " + cAlt + ", Critica: " + cCri);
+            System.out.println("Clasificacion final: " + claFi);
+
+            System.out.print("\n¿Repetir? (s/n): ");
+            rep = sc.next();
+        } while (rep.equalsIgnoreCase("s"));
+
+        sc.close();
+    }
+}
