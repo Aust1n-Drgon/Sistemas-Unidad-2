@@ -1,0 +1,193 @@
+import java.util.Scanner;
+
+public class EJ544 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "", compGru = "";
+        int op = 0, numGru = 0, g = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cCero = 0, cBaj = 0, cMed = 0, cAlt = 0, gMay = 0, gMen = 0, hayRep = 0;
+        float sal = 0f, totPar = 0f, totGe = 0f, maPar = 0f, mePar = 0f, maGe = 0f, meGe = 0f;
+        float prPar = 0f, prGe = 0f, maGruTot = 0f, meGruTot = 0f, pCero = 0f, pBaj = 0f, pMed = 0f, pAlt = 0f;
+
+        do {
+            System.out.println("\n=== MENU SISTEMA BANCARIO AVANZADO ===");
+            System.out.println("1) Procesar grupos y registros de saldo");
+            System.out.println("2) Consultar ultimo informe general");
+            System.out.println("3) Salir");
+            System.out.print("Seleccione opcion: ");
+            op = sc.nextInt();
+
+            while (op < 1 || op > 3) {
+                System.out.print("Opcion invalida [1-3]. Reingrese: ");
+                op = sc.nextInt();
+            }
+
+            if (op == 1) {
+                System.out.print("Cantidad de grupos a procesar: ");
+                numGru = sc.nextInt();
+                while (numGru <= 0) {
+                    System.out.print("Debe ser mayor a 0. Reingrese: ");
+                    numGru = sc.nextInt();
+                }
+
+                totGe = 0f; vaGe = 0; reGe = 0; maGe = 0f; meGe = 0f; prGe = 0f;
+                cCero = 0; cBaj = 0; cMed = 0; cAlt = 0;
+                gMay = 0; gMen = 0; maGruTot = 0f; meGruTot = 0f; compGru = "";
+
+                for (g = 1; g <= numGru; g++) {
+                    System.out.println("\n--- Grupo #" + g + " ---");
+                    totPar = 0f; valiPar = 0; rePar = 0; maPar = 0f; mePar = 0f; prPar = 0f;
+
+                    for (r = 1; r <= 12; r++) {
+                        System.out.print("  Registro " + r + " (saldo USD 0-10000): ");
+                        sal = sc.nextFloat();
+
+                        while (sal < 0f || sal > 10000f) {
+                            rePar++; reGe++;
+                            System.out.print("  Saldo invalido [0-10000]. Reingrese: ");
+                            sal = sc.nextFloat();
+                        }
+
+                        valiPar++; vaGe++;
+                        totPar += sal; totGe += sal;
+
+                        if (sal >= 8500f) {
+                            System.out.println("    -> Condicion especial: cuenta de alto saldo / revision prioritaria.");
+                        }
+
+                        if (valiPar == 1) {
+                            maPar = sal; mePar = sal;
+                        } else {
+                            if (sal > maPar) { maPar = sal; }
+                            if (sal < mePar) { mePar = sal; }
+                        }
+
+                        if (vaGe == 1) {
+                            maGe = sal; meGe = sal;
+                        } else {
+                            if (sal > maGe) { maGe = sal; }
+                            if (sal < meGe) { meGe = sal; }
+                        }
+
+                        if (sal == 0f) { ni = 1; }
+                        else if (sal < 1500f) { ni = 2; }
+                        else if (sal < 5000f) { ni = 3; }
+                        else { ni = 4; }
+
+                        switch (ni) {
+                            case 1:
+                                cCero++;
+                                if (g == 1) { cat = "Grupo inicial - Saldo en cero"; }
+                                else { cat = "Saldo en cero"; }
+                                break;
+                            case 2:
+                                cBaj++;
+                                if (sal < 300f) { cat = "Saldo bajo / observacion de liquidez"; }
+                                else { cat = "Saldo bajo"; }
+                                break;
+                            case 3:
+                                cMed++;
+                                cat = "Saldo moderado";
+                                break;
+                            case 4:
+                                cAlt++;
+                                if (sal >= 8500f) { cat = "Saldo alto / condicion especial"; }
+                                else { cat = "Saldo alto"; }
+                                break;
+                            default:
+                                cat = "Sin definir";
+                                break;
+                        }
+                        System.out.println("    Clasificacion: " + cat);
+                    }
+
+                    if (valiPar > 0) {
+                        prPar = totPar / valiPar;
+                    } else {
+                        prPar = 0f;
+                    }
+
+                    if (g == 1) {
+                        maGruTot = totPar; meGruTot = totPar;
+                        gMay = g; gMen = g;
+                    } else {
+                        if (totPar > maGruTot) {
+                            maGruTot = totPar;
+                            gMay = g;
+                        }
+                        if (totPar < meGruTot) {
+                            meGruTot = totPar;
+                            gMen = g;
+                        }
+                    }
+
+                    System.out.printf("Informe Parcial Grupo #%d -> Total: USD %.2f | Val: %d | Rech: %d | Prom: %.2f | May: %.2f | Men: %.2f%n",
+                            g, totPar, valiPar, rePar, prPar, maPar, mePar);
+                }
+
+                if (vaGe > 0) {
+                    prGe = totGe / vaGe;
+                    pCero = (cCero * 100f) / vaGe;
+                    pBaj = (cBaj * 100f) / vaGe;
+                    pMed = (cMed * 100f) / vaGe;
+                    pAlt = (cAlt * 100f) / vaGe;
+                } else {
+                    prGe = 0f; pCero = 0f; pBaj = 0f; pMed = 0f; pAlt = 0f;
+                }
+
+                if (numGru == 1) {
+                    compGru = "Unico grupo evaluado (Grupo #" + gMay + " con USD " + String.format("%.2f", maGruTot) + ")";
+                } else {
+                    compGru = "Mayor grupo: #" + gMay + " (USD " + String.format("%.2f", maGruTot) + ") | Menor grupo: #" + gMen + " (USD " + String.format("%.2f", meGruTot) + ") | Diferencia: USD " + String.format("%.2f", maGruTot - meGruTot);
+                }
+
+                if (prGe >= 5000f) {
+                    if (reGe == 0) { claFi = "Cartera bancaria alta (Sin rechazos)"; }
+                    else { claFi = "Cartera bancaria alta (Con rechazos)"; }
+                } else if (prGe >= 1500f) {
+                    claFi = "Cartera bancaria estable";
+                } else {
+                    claFi = "Cartera bancaria conservadora / baja";
+                }
+
+                hayRep = 1;
+
+                System.out.println("\n=== INFORME GENERAL DEL SISTEMA BANCARIO ===");
+                System.out.printf("Total general: USD %.2f%n", totGe);
+                System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                System.out.printf("Porcentajes -> Cero: %.2f%% (%d) | Bajo: %.2f%% (%d) | Moderado: %.2f%% (%d) | Alto: %.2f%% (%d)%n",
+                        pCero, cCero, pBaj, cBaj, pMed, cMed, pAlt, cAlt);
+                System.out.println("Comparacion entre grupos: " + compGru);
+                System.out.println("Clasificacion final: " + claFi);
+
+            } else if (op == 2) {
+                if (hayRep == 1) {
+                    System.out.println("\n=== ULTIMO INFORME GENERAL REGISTRADO ===");
+                    System.out.printf("Total general: USD %.2f%n", totGe);
+                    System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                    System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                    System.out.printf("Porcentajes -> Cero: %.2f%% (%d) | Bajo: %.2f%% (%d) | Moderado: %.2f%% (%d) | Alto: %.2f%% (%d)%n",
+                            pCero, cCero, pBaj, cBaj, pMed, cMed, pAlt, cAlt);
+                    System.out.println("Comparacion entre grupos: " + compGru);
+                    System.out.println("Clasificacion final: " + claFi);
+                } else {
+                    System.out.println("\nAun no existen resultados procesados para consultar.");
+                }
+            }
+
+            if (op != 3) {
+                System.out.print("\n¿Desea volver al menu o realizar otra operacion? (s/n): ");
+                rep = sc.next();
+                if (!rep.equalsIgnoreCase("s")) {
+                    op = 3;
+                }
+            }
+        } while (op != 3);
+
+        System.out.println("Programa finalizado de manera controlada.");
+        sc.close();
+    }
+}
