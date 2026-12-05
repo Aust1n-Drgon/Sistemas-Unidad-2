@@ -1,0 +1,193 @@
+import java.util.Scanner;
+
+public class EJ542 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "", compGru = "";
+        int op = 0, numGru = 0, g = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cBaj = 0, cMed = 0, cAlt = 0, cEsp = 0, gMay = 0, gMen = 0, hayRep = 0;
+        float ven = 0f, totPar = 0f, totGe = 0f, maPar = 0f, mePar = 0f, maGe = 0f, meGe = 0f;
+        float prPar = 0f, prGe = 0f, maGruTot = 0f, meGruTot = 0f, pBaj = 0f, pMed = 0f, pAlt = 0f, pEsp = 0f;
+
+        do {
+            System.out.println("\n=== MENU CONTROL DE VENTAS COMERCIALES ===");
+            System.out.println("1) Procesar grupos y registros de ventas");
+            System.out.println("2) Consultar ultimo informe general");
+            System.out.println("3) Salir");
+            System.out.print("Seleccione opcion: ");
+            op = sc.nextInt();
+
+            while (op < 1 || op > 3) {
+                System.out.print("Opcion invalida [1-3]. Reingrese: ");
+                op = sc.nextInt();
+            }
+
+            if (op == 1) {
+                System.out.print("Cantidad de grupos a procesar: ");
+                numGru = sc.nextInt();
+                while (numGru <= 0) {
+                    System.out.print("Debe ser mayor a 0. Reingrese: ");
+                    numGru = sc.nextInt();
+                }
+
+                totGe = 0f; vaGe = 0; reGe = 0; maGe = 0f; meGe = 0f; prGe = 0f;
+                cBaj = 0; cMed = 0; cAlt = 0; cEsp = 0;
+                gMay = 0; gMen = 0; maGruTot = 0f; meGruTot = 0f; compGru = "";
+
+                for (g = 1; g <= numGru; g++) {
+                    System.out.println("\n--- Grupo #" + g + " ---");
+                    totPar = 0f; valiPar = 0; rePar = 0; maPar = 0f; mePar = 0f; prPar = 0f;
+
+                    for (r = 1; r <= 12; r++) {
+                        System.out.print("  Registro " + r + " (USD 100-5000): ");
+                        ven = sc.nextFloat();
+
+                        while (ven < 100f || ven > 5000f) {
+                            rePar++; reGe++;
+                            System.out.print("  Dato invalido [100-5000]. Reingrese: ");
+                            ven = sc.nextFloat();
+                        }
+
+                        valiPar++; vaGe++;
+                        totPar += ven; totGe += ven;
+
+                        if (ven >= 4200f) {
+                            System.out.println("    -> Venta destacada / condicion especial de alto volumen.");
+                        }
+
+                        if (valiPar == 1) {
+                            maPar = ven; mePar = ven;
+                        } else {
+                            if (ven > maPar) { maPar = ven; }
+                            if (ven < mePar) { mePar = ven; }
+                        }
+
+                        if (vaGe == 1) {
+                            maGe = ven; meGe = ven;
+                        } else {
+                            if (ven > maGe) { maGe = ven; }
+                            if (ven < meGe) { meGe = ven; }
+                        }
+
+                        if (ven < 1000f) { ni = 1; }
+                        else if (ven < 2500f) { ni = 2; }
+                        else if (ven < 4000f) { ni = 3; }
+                        else { ni = 4; }
+
+                        switch (ni) {
+                            case 1:
+                                cBaj++;
+                                if (g == 1) { cat = "Grupo inicial - Venta baja"; }
+                                else { cat = "Venta baja"; }
+                                break;
+                            case 2:
+                                cMed++;
+                                if (ven >= 1800f) { cat = "Venta media alta"; }
+                                else { cat = "Venta media"; }
+                                break;
+                            case 3:
+                                cAlt++;
+                                cat = "Venta alta";
+                                break;
+                            case 4:
+                                cEsp++;
+                                if (ven >= 4500f) { cat = "Venta elite / condicion especial"; }
+                                else { cat = "Venta alta especial"; }
+                                break;
+                            default:
+                                cat = "Sin definir";
+                                break;
+                        }
+                        System.out.println("    Clasificacion: " + cat);
+                    }
+
+                    if (valiPar > 0) {
+                        prPar = totPar / valiPar;
+                    } else {
+                        prPar = 0f;
+                    }
+
+                    if (g == 1) {
+                        maGruTot = totPar; meGruTot = totPar;
+                        gMay = g; gMen = g;
+                    } else {
+                        if (totPar > maGruTot) {
+                            maGruTot = totPar;
+                            gMay = g;
+                        }
+                        if (totPar < meGruTot) {
+                            meGruTot = totPar;
+                            gMen = g;
+                        }
+                    }
+
+                    System.out.printf("Informe Parcial Grupo #%d -> Total: USD %.2f | Val: %d | Rech: %d | Prom: %.2f | May: %.2f | Men: %.2f%n",
+                            g, totPar, valiPar, rePar, prPar, maPar, mePar);
+                }
+
+                if (vaGe > 0) {
+                    prGe = totGe / vaGe;
+                    pBaj = (cBaj * 100f) / vaGe;
+                    pMed = (cMed * 100f) / vaGe;
+                    pAlt = (cAlt * 100f) / vaGe;
+                    pEsp = (cEsp * 100f) / vaGe;
+                } else {
+                    prGe = 0f; pBaj = 0f; pMed = 0f; pAlt = 0f; pEsp = 0f;
+                }
+
+                if (numGru == 1) {
+                    compGru = "Unico grupo evaluado (Grupo #" + gMay + " con USD " + String.format("%.2f", maGruTot) + ")";
+                } else {
+                    compGru = "Mayor grupo: #" + gMay + " (USD " + String.format("%.2f", maGruTot) + ") | Menor grupo: #" + gMen + " (USD " + String.format("%.2f", meGruTot) + ") | Diferencia: USD " + String.format("%.2f", maGruTot - meGruTot);
+                }
+
+                if (prGe >= 3500f) {
+                    if (reGe == 0) { claFi = "Rendimiento comercial sobresaliente (Sin rechazos)"; }
+                    else { claFi = "Rendimiento comercial sobresaliente (Con rechazos)"; }
+                } else if (prGe >= 1800f) {
+                    claFi = "Rendimiento comercial estable";
+                } else {
+                    claFi = "Rendimiento comercial bajo";
+                }
+
+                hayRep = 1;
+
+                System.out.println("\n=== INFORME GENERAL DE VENTAS COMERCIALES ===");
+                System.out.printf("Total general: USD %.2f%n", totGe);
+                System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                System.out.printf("Porcentajes -> Baja: %.2f%% (%d) | Media: %.2f%% (%d) | Alta: %.2f%% (%d) | Especial: %.2f%% (%d)%n",
+                        pBaj, cBaj, pMed, cMed, pAlt, cAlt, pEsp, cEsp);
+                System.out.println("Comparacion entre grupos: " + compGru);
+                System.out.println("Clasificacion final: " + claFi);
+
+            } else if (op == 2) {
+                if (hayRep == 1) {
+                    System.out.println("\n=== ULTIMO INFORME GENERAL REGISTRADO ===");
+                    System.out.printf("Total general: USD %.2f%n", totGe);
+                    System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                    System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                    System.out.printf("Porcentajes -> Baja: %.2f%% (%d) | Media: %.2f%% (%d) | Alta: %.2f%% (%d) | Especial: %.2f%% (%d)%n",
+                            pBaj, cBaj, pMed, cMed, pAlt, cAlt, pEsp, cEsp);
+                    System.out.println("Comparacion entre grupos: " + compGru);
+                    System.out.println("Clasificacion final: " + claFi);
+                } else {
+                    System.out.println("\nAun no existen resultados procesados para consultar.");
+                }
+            }
+
+            if (op != 3) {
+                System.out.print("\n¿Desea volver al menu o realizar otra operacion? (s/n): ");
+                rep = sc.next();
+                if (!rep.equalsIgnoreCase("s")) {
+                    op = 3;
+                }
+            }
+        } while (op != 3);
+
+        System.out.println("Programa finalizado de manera controlada.");
+        sc.close();
+    }
+}
