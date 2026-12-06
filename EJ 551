@@ -1,0 +1,193 @@
+import java.util.Scanner;
+
+public class EJ551 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "", compGru = "";
+        int op = 0, numGru = 0, g = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cCor = 0, cMed = 0, cLar = 0, cEsp = 0, gMay = 0, gMen = 0, hayRep = 0;
+        float noc = 0f, totPar = 0f, totGe = 0f, maPar = 0f, mePar = 0f, maGe = 0f, meGe = 0f;
+        float prPar = 0f, prGe = 0f, maGruTot = 0f, meGruTot = 0f, pCor = 0f, pMed = 0f, pLar = 0f, pEsp = 0f;
+
+        do {
+            System.out.println("\n=== MENU SISTEMA DE RESERVACIONES HOTELERAS ===");
+            System.out.println("1) Procesar grupos y registros de noches reservadas");
+            System.out.println("2) Consultar ultimo informe general");
+            System.out.println("3) Salir");
+            System.out.print("Seleccione opcion: ");
+            op = sc.nextInt();
+
+            while (op < 1 || op > 3) {
+                System.out.print("Opcion invalida [1-3]. Reingrese: ");
+                op = sc.nextInt();
+            }
+
+            if (op == 1) {
+                System.out.print("Cantidad de grupos a procesar: ");
+                numGru = sc.nextInt();
+                while (numGru <= 0) {
+                    System.out.print("Debe ser mayor a 0. Reingrese: ");
+                    numGru = sc.nextInt();
+                }
+
+                totGe = 0f; vaGe = 0; reGe = 0; maGe = 0f; meGe = 0f; prGe = 0f;
+                cCor = 0; cMed = 0; cLar = 0; cEsp = 0;
+                gMay = 0; gMen = 0; maGruTot = 0f; meGruTot = 0f; compGru = "";
+
+                for (g = 1; g <= numGru; g++) {
+                    System.out.println("\n--- Grupo #" + g + " ---");
+                    totPar = 0f; valiPar = 0; rePar = 0; maPar = 0f; mePar = 0f; prPar = 0f;
+
+                    for (r = 1; r <= 12; r++) {
+                        System.out.print("  Registro " + r + " (noches 1-30): ");
+                        noc = sc.nextFloat();
+
+                        while (noc < 1f || noc > 30f) {
+                            rePar++; reGe++;
+                            System.out.print("  Cantidad de noches invalida [1-30]. Reingrese: ");
+                            noc = sc.nextFloat();
+                        }
+
+                        valiPar++; vaGe++;
+                        totPar += noc; totGe += noc;
+
+                        if (noc >= 21f) {
+                            System.out.println("    -> Condicion especial: estadia prolongada / tarifa preferencial.");
+                        }
+
+                        if (valiPar == 1) {
+                            maPar = noc; mePar = noc;
+                        } else {
+                            if (noc > maPar) { maPar = noc; }
+                            if (noc < mePar) { mePar = noc; }
+                        }
+
+                        if (vaGe == 1) {
+                            maGe = noc; meGe = noc;
+                        } else {
+                            if (noc > maGe) { maGe = noc; }
+                            if (noc < meGe) { meGe = noc; }
+                        }
+
+                        if (noc <= 3f) { ni = 1; }
+                        else if (noc <= 10f) { ni = 2; }
+                        else if (noc <= 20f) { ni = 3; }
+                        else { ni = 4; }
+
+                        switch (ni) {
+                            case 1:
+                                cCor++;
+                                if (g == 1) { cat = "Grupo inicial - Estadia corta"; }
+                                else { cat = "Estadia corta"; }
+                                break;
+                            case 2:
+                                cMed++;
+                                if (noc >= 7f) { cat = "Estadia semanal / media alta"; }
+                                else { cat = "Estadia media"; }
+                                break;
+                            case 3:
+                                cLar++;
+                                cat = "Estadia larga";
+                                break;
+                            case 4:
+                                cEsp++;
+                                if (noc >= 25f) { cat = "Estadia extendida / condicion especial"; }
+                                else { cat = "Estadia prolongada"; }
+                                break;
+                            default:
+                                cat = "Sin definir";
+                                break;
+                        }
+                        System.out.println("    Clasificacion: " + cat);
+                    }
+
+                    if (valiPar > 0) {
+                        prPar = totPar / valiPar;
+                    } else {
+                        prPar = 0f;
+                    }
+
+                    if (g == 1) {
+                        maGruTot = totPar; meGruTot = totPar;
+                        gMay = g; gMen = g;
+                    } else {
+                        if (totPar > maGruTot) {
+                            maGruTot = totPar;
+                            gMay = g;
+                        }
+                        if (totPar < meGruTot) {
+                            meGruTot = totPar;
+                            gMen = g;
+                        }
+                    }
+
+                    System.out.printf("Informe Parcial Grupo #%d -> Total: %.2f noches | Val: %d | Rech: %d | Prom: %.2f | May: %.2f | Men: %.2f%n",
+                            g, totPar, valiPar, rePar, prPar, maPar, mePar);
+                }
+
+                if (vaGe > 0) {
+                    prGe = totGe / vaGe;
+                    pCor = (cCor * 100f) / vaGe;
+                    pMed = (cMed * 100f) / vaGe;
+                    pLar = (cLar * 100f) / vaGe;
+                    pEsp = (cEsp * 100f) / vaGe;
+                } else {
+                    prGe = 0f; pCor = 0f; pMed = 0f; pLar = 0f; pEsp = 0f;
+                }
+
+                if (numGru == 1) {
+                    compGru = "Unico grupo evaluado (Grupo #" + gMay + " con " + String.format("%.2f", maGruTot) + " noches)";
+                } else {
+                    compGru = "Mayor grupo: #" + gMay + " (" + String.format("%.2f", maGruTot) + " noches) | Menor grupo: #" + gMen + " (" + String.format("%.2f", meGruTot) + " noches) | Diferencia: " + String.format("%.2f", maGruTot - meGruTot) + " noches";
+                }
+
+                if (prGe >= 18f) {
+                    if (reGe == 0) { claFi = "Ocupacion hotelera de larga estadia (Sin rechazos)"; }
+                    else { claFi = "Ocupacion hotelera de larga estadia (Con rechazos)"; }
+                } else if (prGe >= 7f) {
+                    claFi = "Ocupacion hotelera regular / equilibrada";
+                } else {
+                    claFi = "Ocupacion hotelera de rotacion rapida / corta";
+                }
+
+                hayRep = 1;
+
+                System.out.println("\n=== INFORME GENERAL DE RESERVACIONES HOTELERAS ===");
+                System.out.printf("Total general: %.2f noches%n", totGe);
+                System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                System.out.printf("Porcentajes -> Corta: %.2f%% (%d) | Media: %.2f%% (%d) | Larga: %.2f%% (%d) | Prolongada: %.2f%% (%d)%n",
+                        pCor, cCor, pMed, cMed, pLar, cLar, pEsp, cEsp);
+                System.out.println("Comparacion entre grupos: " + compGru);
+                System.out.println("Clasificacion final: " + claFi);
+
+            } else if (op == 2) {
+                if (hayRep == 1) {
+                    System.out.println("\n=== ULTIMO INFORME GENERAL REGISTRADO ===");
+                    System.out.printf("Total general: %.2f noches%n", totGe);
+                    System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                    System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                    System.out.printf("Porcentajes -> Corta: %.2f%% (%d) | Media: %.2f%% (%d) | Larga: %.2f%% (%d) | Prolongada: %.2f%% (%d)%n",
+                            pCor, cCor, pMed, cMed, pLar, cLar, pEsp, cEsp);
+                    System.out.println("Comparacion entre grupos: " + compGru);
+                    System.out.println("Clasificacion final: " + claFi);
+                } else {
+                    System.out.println("\nAun no existen resultados procesados para consultar.");
+                }
+            }
+
+            if (op != 3) {
+                System.out.print("\n¿Desea volver al menu o realizar otra operacion? (s/n): ");
+                rep = sc.next();
+                if (!rep.equalsIgnoreCase("s")) {
+                    op = 3;
+                }
+            }
+        } while (op != 3);
+
+        System.out.println("Programa finalizado de manera controlada.");
+        sc.close();
+    }
+}
