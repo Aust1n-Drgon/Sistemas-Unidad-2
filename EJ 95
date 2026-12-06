@@ -28,8 +28,8 @@ public class EJ95 {
         int mePar = 0;
         int maGene = 0;
         int meGene = 0;
-        double promPar = 0.0;
-        double promGene = 0.0;
+        float promPar = 0.0f;
+        float promGene = 0.0f;
 
         do {
             System.out.print("Cantidad de operarios a procesar: ");
@@ -44,7 +44,7 @@ public class EJ95 {
             rechaGen = 0;
             maGene = 0;
             meGene = 0;
-            promGene = 0.0;
+            promGene = 0.0f;
             catBaj = 0;
             catEst = 0;
             catAlt = 0;
@@ -58,7 +58,7 @@ public class EJ95 {
                 rechaPar = 0;
                 maPar = 0;
                 mePar = 0;
-                promPar = 0.0;
+                promPar = 0.0f;
 
                 for (r = 1; r <= 12; r++) {
                     System.out.print("  Registro " + r + " (unidades): ");
@@ -148,23 +148,23 @@ public class EJ95 {
                 }
 
                 if (valiPar > 0) {
-                    promPar = (double) totaPar / valiPar;
+                    promPar = (float) totaPar / valiPar;
                 }
                 System.out.printf("Parcial O#%d -> Total: %d u | Validos: %d | Rechazados: %d | Prom: %.2f | May: %d | Men: %d%n",
                         o, totaPar, valiPar, rechaPar, promPar, maPar, mePar);
             }
 
             if (vaGe > 0) {
-                promGene = (double) totaGene / vaGe;
+                promGene = (float) totaGene / vaGe;
             }
 
-            if (promGene >= 1300.0) {
+            if (promGene >= 1300.0f) {
                 if (rechaGen == 0) {
                     claFi = "Rendimiento industrial sobresaliente (Sin rechazos)";
                 } else {
                     claFi = "Rendimiento industrial sobresaliente (Con rechazos)";
                 }
-            } else if (promGene >= 700.0) {
+            } else if (promGene >= 700.0f) {
                 claFi = "Rendimiento industrial estable";
             } else {
                 claFi = "Rendimiento industrial deficiente";
