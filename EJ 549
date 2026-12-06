@@ -1,0 +1,193 @@
+import java.util.Scanner;
+
+public class EJ549 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String rep = "", claFi = "", cat = "", compGru = "";
+        int op = 0, numGru = 0, g = 0, r = 0, ni = 0, vaGe = 0, reGe = 0, valiPar = 0, rePar = 0;
+        int cBaj = 0, cMed = 0, cAlt = 0, cEsp = 0, gMay = 0, gMen = 0, hayRep = 0;
+        float pri = 0f, totPar = 0f, totGe = 0f, maPar = 0f, mePar = 0f, maGe = 0f, meGe = 0f;
+        float prPar = 0f, prGe = 0f, maGruTot = 0f, meGruTot = 0f, pBaj = 0f, pMed = 0f, pAlt = 0f, pEsp = 0f;
+
+        do {
+            System.out.println("\n=== MENU SISTEMA HOSPITALARIO AVANZADO ===");
+            System.out.println("1) Procesar grupos y registros de prioridad (pts)");
+            System.out.println("2) Consultar ultimo informe general");
+            System.out.println("3) Salir");
+            System.out.print("Seleccione opcion: ");
+            op = sc.nextInt();
+
+            while (op < 1 || op > 3) {
+                System.out.print("Opcion invalida [1-3]. Reingrese: ");
+                op = sc.nextInt();
+            }
+
+            if (op == 1) {
+                System.out.print("Cantidad de grupos a procesar: ");
+                numGru = sc.nextInt();
+                while (numGru <= 0) {
+                    System.out.print("Debe ser mayor a 0. Reingrese: ");
+                    numGru = sc.nextInt();
+                }
+
+                totGe = 0f; vaGe = 0; reGe = 0; maGe = 0f; meGe = 0f; prGe = 0f;
+                cBaj = 0; cMed = 0; cAlt = 0; cEsp = 0;
+                gMay = 0; gMen = 0; maGruTot = 0f; meGruTot = 0f; compGru = "";
+
+                for (g = 1; g <= numGru; g++) {
+                    System.out.println("\n--- Grupo #" + g + " ---");
+                    totPar = 0f; valiPar = 0; rePar = 0; maPar = 0f; mePar = 0f; prPar = 0f;
+
+                    for (r = 1; r <= 12; r++) {
+                        System.out.print("  Registro " + r + " (prioridad 1-100 pts): ");
+                        pri = sc.nextFloat();
+
+                        while (pri < 1f || pri > 100f) {
+                            rePar++; reGe++;
+                            System.out.print("  Prioridad invalida [1-100]. Reingrese: ");
+                            pri = sc.nextFloat();
+                        }
+
+                        valiPar++; vaGe++;
+                        totPar += pri; totGe += pri;
+
+                        if (pri >= 85f) {
+                            System.out.println("    -> Condicion especial: atencion critica / emergencia inmediata.");
+                        }
+
+                        if (valiPar == 1) {
+                            maPar = pri; mePar = pri;
+                        } else {
+                            if (pri > maPar) { maPar = pri; }
+                            if (pri < mePar) { mePar = pri; }
+                        }
+
+                        if (vaGe == 1) {
+                            maGe = pri; meGe = pri;
+                        } else {
+                            if (pri > maGe) { maGe = pri; }
+                            if (pri < meGe) { meGe = pri; }
+                        }
+
+                        if (pri < 25f) { ni = 1; }
+                        else if (pri < 55f) { ni = 2; }
+                        else if (pri < 80f) { ni = 3; }
+                        else { ni = 4; }
+
+                        switch (ni) {
+                            case 1:
+                                cBaj++;
+                                if (g == 1) { cat = "Grupo inicial - Prioridad baja"; }
+                                else { cat = "Prioridad baja"; }
+                                break;
+                            case 2:
+                                cMed++;
+                                if (pri >= 40f) { cat = "Prioridad moderada alta"; }
+                                else { cat = "Prioridad moderada"; }
+                                break;
+                            case 3:
+                                cAlt++;
+                                cat = "Prioridad alta";
+                                break;
+                            case 4:
+                                cEsp++;
+                                if (pri >= 90f) { cat = "Prioridad critica / condicion especial"; }
+                                else { cat = "Prioridad urgente"; }
+                                break;
+                            default:
+                                cat = "Sin definir";
+                                break;
+                        }
+                        System.out.println("    Clasificacion: " + cat);
+                    }
+
+                    if (valiPar > 0) {
+                        prPar = totPar / valiPar;
+                    } else {
+                        prPar = 0f;
+                    }
+
+                    if (g == 1) {
+                        maGruTot = totPar; meGruTot = totPar;
+                        gMay = g; gMen = g;
+                    } else {
+                        if (totPar > maGruTot) {
+                            maGruTot = totPar;
+                            gMay = g;
+                        }
+                        if (totPar < meGruTot) {
+                            meGruTot = totPar;
+                            gMen = g;
+                        }
+                    }
+
+                    System.out.printf("Informe Parcial Grupo #%d -> Total: %.2f pts | Val: %d | Rech: %d | Prom: %.2f | May: %.2f | Men: %.2f%n",
+                            g, totPar, valiPar, rePar, prPar, maPar, mePar);
+                }
+
+                if (vaGe > 0) {
+                    prGe = totGe / vaGe;
+                    pBaj = (cBaj * 100f) / vaGe;
+                    pMed = (cMed * 100f) / vaGe;
+                    pAlt = (cAlt * 100f) / vaGe;
+                    pEsp = (cEsp * 100f) / vaGe;
+                } else {
+                    prGe = 0f; pBaj = 0f; pMed = 0f; pAlt = 0f; pEsp = 0f;
+                }
+
+                if (numGru == 1) {
+                    compGru = "Unico grupo evaluado (Grupo #" + gMay + " con " + String.format("%.2f", maGruTot) + " pts)";
+                } else {
+                    compGru = "Mayor grupo: #" + gMay + " (" + String.format("%.2f", maGruTot) + " pts) | Menor grupo: #" + gMen + " (" + String.format("%.2f", meGruTot) + " pts) | Diferencia: " + String.format("%.2f", maGruTot - meGruTot) + " pts";
+                }
+
+                if (prGe >= 70f) {
+                    if (reGe == 0) { claFi = "Carga asistencial critica / alta prioridad (Sin rechazos)"; }
+                    else { claFi = "Carga asistencial critica / alta prioridad (Con rechazos)"; }
+                } else if (prGe >= 35f) {
+                    claFi = "Carga asistencial moderada / estable";
+                } else {
+                    claFi = "Carga asistencial leve / ambulatoria";
+                }
+
+                hayRep = 1;
+
+                System.out.println("\n=== INFORME GENERAL DEL SISTEMA HOSPITALARIO ===");
+                System.out.printf("Total general: %.2f pts%n", totGe);
+                System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                System.out.printf("Porcentajes -> Baja: %.2f%% (%d) | Moderada: %.2f%% (%d) | Alta: %.2f%% (%d) | Urgente: %.2f%% (%d)%n",
+                        pBaj, cBaj, pMed, cMed, pAlt, cAlt, pEsp, cEsp);
+                System.out.println("Comparacion entre grupos: " + compGru);
+                System.out.println("Clasificacion final: " + claFi);
+
+            } else if (op == 2) {
+                if (hayRep == 1) {
+                    System.out.println("\n=== ULTIMO INFORME GENERAL REGISTRADO ===");
+                    System.out.printf("Total general: %.2f pts%n", totGe);
+                    System.out.println("Registros validos: " + vaGe + " | Registros rechazados: " + reGe);
+                    System.out.printf("Promedio general: %.2f | Maximo: %.2f | Minimo: %.2f%n", prGe, maGe, meGe);
+                    System.out.printf("Porcentajes -> Baja: %.2f%% (%d) | Moderada: %.2f%% (%d) | Alta: %.2f%% (%d) | Urgente: %.2f%% (%d)%n",
+                            pBaj, cBaj, pMed, cMed, pAlt, cAlt, pEsp, cEsp);
+                    System.out.println("Comparacion entre grupos: " + compGru);
+                    System.out.println("Clasificacion final: " + claFi);
+                } else {
+                    System.out.println("\nAun no existen resultados procesados para consultar.");
+                }
+            }
+
+            if (op != 3) {
+                System.out.print("\n¿Desea volver al menu o realizar otra operacion? (s/n): ");
+                rep = sc.next();
+                if (!rep.equalsIgnoreCase("s")) {
+                    op = 3;
+                }
+            }
+        } while (op != 3);
+
+        System.out.println("Programa finalizado de manera controlada.");
+        sc.close();
+    }
+}
