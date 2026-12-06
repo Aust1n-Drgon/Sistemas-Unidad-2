@@ -28,8 +28,8 @@ public class EJ_93 {
         int mePar = 0;
         int maGene = 0;
         int meGene = 0;
-        double promPar = 0.0;
-        double promGene = 0.0;
+        float promPar = 0.0f;
+        float promGene = 0.0f;
 
         do {
             System.out.print("Cantidad de productos a procesar: ");
@@ -44,7 +44,7 @@ public class EJ_93 {
             rechaGen = 0;
             maGene = 0;
             meGene = 0;
-            promGene = 0.0;
+            promGene = 0.0f;
             catAgo = 0;
             catBaj = 0;
             catNor = 0;
@@ -58,7 +58,7 @@ public class EJ_93 {
                 rechaPar = 0;
                 maPar = 0;
                 mePar = 0;
-                promPar = 0.0;
+                promPar = 0.0f;
 
                 for (r = 1; r <= 12; r++) {
                     System.out.print("  Registro " + r + " (unidades): ");
@@ -148,23 +148,23 @@ public class EJ_93 {
                 }
 
                 if (valiPar > 0) {
-                    promPar = (double) totaPar / valiPar;
+                    promPar = (float) totaPar / valiPar;
                 }
                 System.out.printf("Parcial P#%d -> Total: %d u | Validos: %d | Rechazados: %d | Prom: %.2f | May: %d | Men: %d%n",
                         p, totaPar, valiPar, rechaPar, promPar, maPar, mePar);
             }
 
             if (vaGe > 0) {
-                promGene = (double) totaGene / vaGe;
+                promGene = (float) totaGene / vaGe;
             }
 
-            if (promGene >= 600.0) {
+            if (promGene >= 600.0f) {
                 if (rechaGen == 0) {
                     claFi = "Inventario alto y controlado (Sin rechazos)";
                 } else {
                     claFi = "Inventario alto (Con rechazos)";
                 }
-            } else if (promGene >= 200.0) {
+            } else if (promGene >= 200.0f) {
                 claFi = "Inventario equilibrado";
             } else {
                 claFi = "Inventario ajustado / Riesgo de desabasto";
@@ -184,6 +184,3 @@ public class EJ_93 {
         scanner.close();
     }
 }
-
-
-
