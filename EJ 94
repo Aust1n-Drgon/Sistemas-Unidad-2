@@ -21,15 +21,15 @@ public class EJ94 {
         int catVip = 0;
         int valiPar = 0;
         int rechaPar = 0;
-        double saldo = 0.0;
-        double totaPar = 0.0;
-        double totaGene = 0.0;
-        double maPar = 0.0;
-        double mePar = 0.0;
-        double maGene = 0.0;
-        double meGene = 0.0;
-        double promPar = 0.0;
-        double promGene = 0.0;
+        float saldo = 0.0f;
+        float totaPar = 0.0f;
+        float totaGene = 0.0f;
+        float maPar = 0.0f;
+        float mePar = 0.0f;
+        float maGene = 0.0f;
+        float meGene = 0.0f;
+        float promPar = 0.0f;
+        float promGene = 0.0f;
 
         do {
             System.out.print("Cantidad de clientes a procesar: ");
@@ -39,12 +39,12 @@ public class EJ94 {
                 numCli = scanner.nextInt();
             }
 
-            totaGene = 0.0;
+            totaGene = 0.0f;
             vaGe = 0;
             rechaGen = 0;
-            maGene = 0.0;
-            meGene = 0.0;
-            promGene = 0.0;
+            maGene = 0.0f;
+            meGene = 0.0f;
+            promGene = 0.0f;
             catSin = 0;
             catBas = 0;
             catPre = 0;
@@ -53,22 +53,22 @@ public class EJ94 {
 
             for (c = 1; c <= numCli; c++) {
                 System.out.println("\n--- Cliente #" + c + " ---");
-                totaPar = 0.0;
+                totaPar = 0.0f;
                 valiPar = 0;
                 rechaPar = 0;
-                maPar = 0.0;
-                mePar = 0.0;
-                promPar = 0.0;
+                maPar = 0.0f;
+                mePar = 0.0f;
+                promPar = 0.0f;
 
                 for (r = 1; r <= 12; r++) {
                     System.out.print("  Registro " + r + " ($): ");
-                    saldo = scanner.nextDouble();
+                    saldo = scanner.nextFloat();
 
-                    while (saldo < 0.0 || saldo > 10000.0) {
+                    while (saldo < 0.0f || saldo > 10000.0f) {
                         rechaPar++;
                         rechaGen++;
                         System.out.print("  Invalido [0-10000]. Reingrese: ");
-                        saldo = scanner.nextDouble();
+                        saldo = scanner.nextFloat();
                     }
 
                     valiPar++;
@@ -76,7 +76,7 @@ public class EJ94 {
                     totaPar += saldo;
                     totaGene += saldo;
 
-                    if (saldo == 0.0) {
+                    if (saldo == 0.0f) {
                         System.out.println("    -> Aviso: Cuenta sin fondos.");
                     }
 
@@ -104,11 +104,11 @@ public class EJ94 {
                         }
                     }
 
-                    if (saldo < 500.0) {
+                    if (saldo < 500.0f) {
                         ni = 1;
-                    } else if (saldo < 3000.0) {
+                    } else if (saldo < 3000.0f) {
                         ni = 2;
-                    } else if (saldo < 7000.0) {
+                    } else if (saldo < 7000.0f) {
                         ni = 3;
                     } else {
                         ni = 4;
@@ -118,7 +118,7 @@ public class EJ94 {
                     switch (ni) {
                         case 1:
                             catSin++;
-                            if (saldo == 0.0) {
+                            if (saldo == 0.0f) {
                                 etiCat = "Saldo nulo";
                             } else {
                                 etiCat = "Saldo minimo";
@@ -134,7 +134,7 @@ public class EJ94 {
                             break;
                         case 4:
                             catVip++;
-                            if (saldo >= 9000.0) {
+                            if (saldo >= 9000.0f) {
                                 etiCat = "Cuenta VIP (Tope alto)";
                             } else {
                                 etiCat = "Cuenta VIP";
@@ -158,13 +158,13 @@ public class EJ94 {
                 promGene = totaGene / vaGe;
             }
 
-            if (promGene >= 6000.0) {
+            if (promGene >= 6000.0f) {
                 if (rechaGen == 0) {
                     claFi = "Cartera solida (Sin rechazos)";
                 } else {
                     claFi = "Cartera solida (Con rechazos)";
                 }
-            } else if (promGene >= 2500.0) {
+            } else if (promGene >= 2500.0f) {
                 claFi = "Cartera moderada";
             } else {
                 claFi = "Cartera baja";
