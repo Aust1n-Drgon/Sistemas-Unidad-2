@@ -1,0 +1,79 @@
+import java.util.Scanner;
+
+public class APE10 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String noPr = "";
+        String nom = "";
+        float prCa = 1.50f;
+        float prSan = 2.50f;
+        float prJu = 2.00f;
+        float sub = 0.0f;
+        int nCli;
+        int cant;
+        float toRec = 0.0f;
+        int pro;
+        float prUni = 0.0f;
+
+        do {
+            System.out.print("Ingrese la cantidad de clientes a atender: ");
+            nCli = sc.nextInt();
+            if (nCli <= 0) {
+                System.out.println("Error: la cantidad de clientes debe ser mayor a 0.");
+            }
+        } while (nCli <= 0);
+        sc.nextLine();
+
+        for (int i = 1; i <= nCli; i++) {
+            System.out.println("\n--- Cliente " + i + " ---");
+            do {
+                System.out.print("Nombre del cliente: ");
+                nom = sc.nextLine().trim();
+                if (nom.isEmpty()) {
+                    System.out.println("Error: ingrese un nombre valido.");
+                }
+            } while (nom.isEmpty());
+
+            while (true) {
+                System.out.println("Seleccione producto \n1) = Cafe $1.50, \n2) = Sandwich $2.50, \n3) = Jugo natural $2.00: ");
+                pro = sc.nextInt();
+
+                if (pro == 1) {
+                    prUni = prCa;
+                    noPr = "Cafe";
+                    break;
+                } else if (pro == 2) {
+                    prUni = prSan;
+                    noPr = "Sandwich";
+                    break;
+                } else if (pro == 3) {
+                    prUni = prJu;
+                    noPr = "Jugo natural";
+                    break;
+                } else {
+                    System.out.println("Error: producto invalido. Ingrese 1, 2 o 3.");
+                }
+            }
+
+            do {
+                System.out.print("Cantidad de productos: ");
+                cant = sc.nextInt();
+                if (cant <= 0) {
+                    System.out.println("Error: la cantidad debe ser mayor a 0.");
+                }
+            } while (cant <= 0);
+
+            sc.nextLine();
+
+            sub = prUni * cant;
+            toRec += sub;
+
+            System.out.printf("Cliente: %s | Producto: %s (x%d) | Valor a pagar: $%.2f%n", nom, noPr, cant, sub);
+        }
+
+        System.out.printf("%nTotal recaudado: $%.2f%n", toRec);
+        sc.close();
+    }
+}
